@@ -1,0 +1,317 @@
+/* =========================================================
+ * DESIGN TOKENS & BASE EDITORIAL STYLES
+ * ========================================================= */
+:root {
+  --bg-paper: #FBFBFA;
+  --bg-ivory: #EFECE6;
+  --ink-primary: #1A1A1A;
+  --ink-muted: #57534E;
+  --border-hairline: rgba(26, 26, 26, 0.14);
+  --border-solid: #1A1A1A;
+  --accent-ochre: #C59B27;
+  --accent-ochre-deep: #A67E19;
+  --accent-ochre-soft: #F7F1DF;
+  --game-emerald: #15803D;
+  --game-emerald-soft: #E6F4EA;
+  --game-crimson: #B91C1C;
+  --game-crimson-soft: #FDECEC;
+}
+
+* {
+  box-sizing: border-box;
+  -webkit-tap-highlight-color: transparent;
+}
+
+html, body {
+  background-color: var(--bg-paper);
+  color: var(--ink-primary);
+  font-family: 'Noto Sans Thai', system-ui, sans-serif;
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+}
+
+.hairline-b { border-bottom: 1px solid var(--border-hairline); }
+.hairline-t { border-top: 1px solid var(--border-hairline); }
+.hairline-l { border-left: 1px solid var(--border-hairline); }
+.hairline-r { border-right: 1px solid var(--border-hairline); }
+.hairline-all { border: 1px solid var(--border-hairline); }
+.solid-b { border-bottom: 1px solid var(--border-solid); }
+.solid-t { border-top: 1px solid var(--border-solid); }
+
+/* Subtle Scroll Reveal Animation */
+.reveal {
+  opacity: 0;
+  transform: translateY(14px);
+  transition: opacity 0.65s cubic-bezier(0.22, 1, 0.36, 1), transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.reveal.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+.reveal-delay-1 { transition-delay: 80ms; }
+.reveal-delay-2 { transition-delay: 160ms; }
+.reveal-delay-3 { transition-delay: 240ms; }
+
+/* Accordion Smooth Expansion */
+.accordion-content {
+  display: grid;
+  grid-template-rows: 0fr;
+  opacity: 0;
+  transition: grid-template-rows 0.35s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.3s ease;
+}
+.accordion-item[data-open="true"] .accordion-content {
+  grid-template-rows: 1fr;
+  opacity: 1;
+}
+.accordion-inner {
+  overflow: hidden;
+}
+.accordion-icon {
+  transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.accordion-item[data-open="true"] .accordion-icon {
+  transform: rotate(45deg);
+}
+
+/* =========================================================
+ * INTEGRATED EDITORIAL GAME STYLES (Swiss Architectural)
+ * ========================================================= */
+.game-grid-bg {
+  background-color: var(--bg-paper);
+  background-image:
+    linear-gradient(to right, rgba(26, 26, 26, 0.045) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(26, 26, 26, 0.045) 1px, transparent 1px);
+  background-size: 28px 28px;
+}
+
+.game-screen {
+  display: none;
+  flex-direction: column;
+  gap: 14px;
+}
+.game-screen.active {
+  display: flex;
+}
+
+.game-btn-tactile {
+  border: 2px solid var(--ink-primary);
+  box-shadow: 3px 3px 0 var(--ink-primary);
+  transition: transform 0.08s ease, box-shadow 0.08s ease, background-color 0.12s ease, color 0.12s ease;
+}
+.game-btn-tactile:active,
+.game-btn-tactile.pressed {
+  transform: translate(3px, 3px);
+  box-shadow: 0 0 0 var(--ink-primary);
+}
+
+.keycap {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 24px;
+  height: 22px;
+  padding: 0 6px;
+  background: var(--bg-paper);
+  border: 1.5px solid var(--ink-primary);
+  box-shadow: 2px 2px 0 var(--ink-primary);
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.72rem;
+  font-weight: 700;
+  margin: 0 2px;
+}
+
+/* Timer Urgent State */
+.hud-timer-urgent {
+  background-color: var(--game-crimson) !important;
+  color: #FFFFFF !important;
+  border-color: var(--game-crimson) !important;
+}
+.hud-timer-urgent .hud-label {
+  color: #FDECEC !important;
+}
+.timer-fill {
+  height: 100%;
+  width: 100%;
+  background-color: var(--accent-ochre);
+  transition: width 0.2s linear, background-color 0.2s ease;
+}
+.timer-fill.urgent {
+  background-color: var(--game-crimson);
+}
+
+/* Card Stage & Swipe Mechanics */
+.stage-wrapper {
+  position: relative;
+  min-height: 390px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  touch-action: none;
+  user-select: none;
+  padding: 16px 0;
+}
+
+.deck-shadow-card {
+  position: absolute;
+  width: 100%;
+  max-width: 480px;
+  height: calc(100% - 32px);
+  max-height: 390px;
+  background: var(--bg-ivory);
+  border: 1.5px solid var(--ink-primary);
+  transform: translate(7px, 7px);
+  z-index: 1;
+  pointer-events: none;
+}
+
+.monk-card {
+  position: relative;
+  width: 100%;
+  max-width: 480px;
+  background: var(--bg-paper);
+  border: 2px solid var(--ink-primary);
+  box-shadow: 4px 4px 0 var(--ink-primary);
+  z-index: 2;
+  cursor: grab;
+  touch-action: none;
+  will-change: transform;
+  overflow: hidden;
+}
+.monk-card:active {
+  cursor: grabbing;
+}
+.monk-card.snapping {
+  transition: transform 0.26s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.26s ease;
+}
+.monk-card.exit-right {
+  transition: transform 0.24s ease-in, opacity 0.24s ease-in;
+  transform: translateX(135%) rotate(14deg) !important;
+  opacity: 0;
+}
+.monk-card.exit-left {
+  transition: transform 0.24s ease-in, opacity 0.24s ease-in;
+  transform: translateX(-135%) rotate(-14deg) !important;
+  opacity: 0;
+}
+.monk-card.shake-error {
+  animation: cardShake 0.38s ease-in-out;
+  border-color: var(--game-crimson);
+  box-shadow: 4px 4px 0 var(--game-crimson);
+}
+
+@keyframes cardShake {
+  0%, 100% { transform: translateX(0); }
+  18% { transform: translateX(-12px) rotate(-2deg); }
+  36% { transform: translateX(12px) rotate(2deg); }
+  54% { transform: translateX(-8px) rotate(-1deg); }
+  72% { transform: translateX(8px) rotate(1deg); }
+}
+
+/* Swipe Stamp Overlays */
+.swipe-stamp {
+  position: absolute;
+  top: 18px;
+  padding: 5px 12px;
+  font-weight: 700;
+  font-size: 0.85rem;
+  letter-spacing: 0.03em;
+  border: 2px solid var(--ink-primary);
+  box-shadow: 2px 2px 0 var(--ink-primary);
+  opacity: 0;
+  pointer-events: none;
+  z-index: 10;
+}
+.swipe-stamp.accept {
+  left: 16px;
+  background: var(--game-emerald-soft);
+  color: var(--game-emerald);
+  border-color: var(--game-emerald);
+  transform: rotate(-6deg);
+}
+.swipe-stamp.decline {
+  right: 16px;
+  background: var(--game-crimson-soft);
+  color: var(--game-crimson);
+  border-color: var(--game-crimson);
+  transform: rotate(6deg);
+}
+
+/* Monk Dialogue Speech Bubble */
+.dialogue-bubble {
+  position: absolute;
+  top: -6px;
+  max-width: 290px;
+  background: var(--bg-paper);
+  color: var(--ink-primary);
+  border: 1.5px solid var(--ink-primary);
+  box-shadow: 3px 3px 0 var(--ink-primary);
+  padding: 8px 12px;
+  font-size: 0.82rem;
+  font-weight: 600;
+  line-height: 1.35;
+  z-index: 20;
+  pointer-events: none;
+  opacity: 0;
+  transform: translateY(8px) scale(0.94);
+  transition: opacity 0.16s ease, transform 0.2s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.dialogue-bubble::after {
+  content: '';
+  position: absolute;
+  bottom: -8px;
+  width: 12px;
+  height: 12px;
+  background: inherit;
+  border-right: 1.5px solid var(--ink-primary);
+  border-bottom: 1.5px solid var(--ink-primary);
+  transform: rotate(45deg);
+}
+.dialogue-bubble.pos-right {
+  right: 6px;
+  left: auto;
+  background: var(--game-emerald-soft);
+}
+.dialogue-bubble.pos-right::after { right: 24px; }
+.dialogue-bubble.pos-left {
+  left: 6px;
+  right: auto;
+  background: var(--accent-ochre-soft);
+}
+.dialogue-bubble.pos-left::after { left: 24px; }
+.dialogue-bubble.show {
+  opacity: 1;
+  transform: translateY(0) scale(1);
+}
+
+/* Feedback Bar States */
+.feedback-bar.idle {
+  background: var(--bg-ivory);
+  color: var(--ink-muted);
+  border-color: var(--border-hairline);
+}
+.feedback-bar.correct {
+  background: var(--game-emerald-soft);
+  color: #064E3B;
+  border-color: var(--game-emerald);
+}
+.feedback-bar.wrong {
+  background: var(--game-crimson-soft);
+  color: #7F1D1D;
+  border-color: var(--game-crimson);
+}
+
+/* Rules Modal */
+.modal-backdrop {
+  position: fixed;
+  inset: 0;
+  background: rgba(26, 26, 26, 0.65);
+  backdrop-filter: blur(2px);
+  display: none;
+  align-items: center;
+  justify-content: center;
+  padding: 16px;
+  z-index: 60;
+}
+.modal-backdrop.open {
+  display: flex;
+}
