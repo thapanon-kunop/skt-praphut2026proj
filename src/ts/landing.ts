@@ -16,37 +16,54 @@ const MEMBERS: readonly Member[] = [
 ];
 
 const SILHOUETTE_SVG =
-  '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">' +
+  '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" class="w-7 h-7 text-gold-deep opacity-75">' +
   '<circle cx="12" cy="8" r="4.2"/><path d="M3.5 21c0-4.7 3.8-7.5 8.5-7.5s8.5 2.8 8.5 7.5z"/></svg>';
 
-function createMemberCard(member: Member, index: number): HTMLLIElement {
+function createMemberRow(member: Member, index: number): HTMLLIElement {
   const li = document.createElement('li');
-  li.className = 'member-card reveal-on-scroll';
+  li.className = 'reveal-on-scroll group border-b border-line-soft last:border-b-0';
   li.style.setProperty('--d', `${index * 80}ms`);
 
+  // Scrollable inner track: if photo + name + lines are wider than the
+  // row (a long name, a narrow phone), this slides horizontally instead
+  // of wrapping or overflowing the page.
+  const track = document.createElement('div');
+  track.className =
+    'member-scroll flex items-center gap-5 py-5 overflow-x-auto overscroll-x-contain scroll-smooth';
+  track.tabIndex = 0;
+  track.setAttribute('aria-label', `เลื่อนดูข้อมูลของ${member.name}`);
+
+  // [ photo ] — name ----------------------
   const photoBox = document.createElement('div');
-  photoBox.className = 'member-photo';
+  photoBox.className =
+    'relative w-16 h-16 shrink-0 overflow-hidden border border-line bg-bg-card grid place-items-center transition-colors duration-300 group-hover:border-gold/50';
   photoBox.innerHTML = SILHOUETTE_SVG;
 
   const img = new Image();
   img.alt = `ภาพของ${member.name}`;
+  img.className = 'w-full h-full object-cover saturate-90';
   img.addEventListener('load', () => {
     photoBox.replaceChildren(img);
   });
   img.src = member.photo; // if the file is missing, the silhouette stays
 
   const name = document.createElement('h3');
-  name.className = 'member-name';
+  name.className = 'shrink-0 font-serif-th font-medium text-base text-ink whitespace-nowrap';
   name.textContent = member.name;
 
-  li.append(photoBox, name);
+  const trailingLine = document.createElement('span');
+  trailingLine.className = 'h-px flex-1 bg-line-soft transition-colors duration-300 group-hover:bg-gold/40';
+  trailingLine.setAttribute('aria-hidden', 'true');
+
+  track.append(photoBox, name, trailingLine);
+  li.append(track);
   return li;
 }
 
 function renderMembers(): void {
   const grid = document.getElementById('member-grid');
   if (!grid) return;
-  grid.replaceChildren(...MEMBERS.map(createMemberCard));
+  grid.replaceChildren(...MEMBERS.map(createMemberRow));
 }
 
 function setupScrollReveal(): void {
