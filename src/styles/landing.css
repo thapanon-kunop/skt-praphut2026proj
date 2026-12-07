@@ -1,0 +1,98 @@
+@import "tailwindcss";
+
+/* =========================================================
+ * SHARED DESIGN TOKENS (style reference for non-game pages)
+ * Registering these under @theme makes Tailwind generate
+ * utilities such as bg-gold, text-ink-muted, font-display, etc.
+ * Always dark. Do NOT add a prefers-color-scheme override.
+ * ========================================================= */
+@theme {
+  --color-bg: #0a0c0b;
+  --color-bg-raised: #101412;
+  --color-bg-card: #131816;
+  --color-ink: #ece8dd;
+  --color-ink-muted: #9a9a90;
+  --color-gold: #c9a24a;
+  --color-gold-bright: #e6c776;
+  --color-gold-deep: #8f6f26;
+  --color-emerald: #1f4d3a;
+  --color-line: rgb(201 162 74 / 0.22);
+  --color-line-soft: rgb(236 232 221 / 0.09);
+
+  --font-display: "Fraunces", "Noto Serif Thai", Georgia, serif;
+  --font-serif-th: "Noto Serif Thai", Georgia, serif;
+  --font-sans-th: "Noto Sans Thai", system-ui, sans-serif;
+}
+
+:root {
+  color-scheme: dark;
+}
+
+html {
+  background: var(--color-bg);
+  scroll-behavior: smooth;
+}
+
+/* Layered radial glow behind the whole page. Kept as plain CSS: three
+ * stacked gradients are unreadable as a Tailwind arbitrary value. */
+.backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  background:
+    radial-gradient(60% 50% at 50% 0%, rgb(201 162 74 / 0.13), transparent 70%),
+    radial-gradient(45% 40% at 85% 55%, rgb(31 77 58 / 0.28), transparent 70%),
+    radial-gradient(40% 35% at 10% 80%, rgb(31 77 58 / 0.18), transparent 70%);
+}
+
+/* Entrance animation. Tailwind has no built-in "fade up on load", so
+ * this stays a plain class; .reveal elements set their own --d delay
+ * inline, and JS toggles .visible for .reveal-on-scroll elements. */
+.reveal {
+  opacity: 0;
+  transform: translateY(16px);
+  animation: rise 0.9s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+  animation-delay: var(--d, 0ms);
+}
+.js-ready .reveal-on-scroll {
+  opacity: 0;
+  transform: translateY(16px);
+}
+.js-ready .reveal-on-scroll.visible {
+  opacity: 1;
+  transform: none;
+  transition: opacity 0.7s cubic-bezier(0.22, 1, 0.36, 1), transform 0.7s cubic-bezier(0.22, 1, 0.36, 1);
+  transition-delay: var(--d, 0ms);
+}
+@keyframes rise {
+  to { opacity: 1; transform: none; }
+}
+
+/* Thin gold scrollbar so a sliding row reads as "slide for more"
+ * rather than a layout bug. Not expressible as a Tailwind utility. */
+.member-scroll {
+  scrollbar-width: thin;
+  scrollbar-color: var(--color-gold) transparent;
+  -webkit-overflow-scrolling: touch;
+}
+.member-scroll::-webkit-scrollbar {
+  height: 4px;
+}
+.member-scroll::-webkit-scrollbar-track {
+  background: transparent;
+}
+.member-scroll::-webkit-scrollbar-thumb {
+  background-color: var(--color-gold);
+  border-radius: 9999px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .reveal, .js-ready .reveal-on-scroll {
+    opacity: 1;
+    transform: none;
+    animation: none;
+    transition: none;
+  }
+  html { scroll-behavior: auto; }
+}

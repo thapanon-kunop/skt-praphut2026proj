@@ -1,5 +1,5 @@
-import { defineConfig } from 'vite'
-import tailwindcss from '@tailwindcss/vite'
+import { defineConfig } from "vite";
+import tailwindcss from "@tailwindcss/vite";
 
 // https://vite.dev/config/
 export default defineConfig({
@@ -10,6 +10,15 @@ export default defineConfig({
   ],
   devtools: {
     // Remove this `apply` property to enable devtools for build as well
-    apply: 'serve',
+    apply: "serve",
   },
-})
+  build: {
+    rollupOptions: {
+      input: {
+        main: "index.html",
+        info: "info.html",
+        game: "game.html",
+      },
+    },
+  },
+});
