@@ -309,8 +309,14 @@ function renderCurrentQuestion(): void {
   $('quiz-feedback-explanation').textContent = '';
 
   const hintBtn = $<HTMLButtonElement>('btn-quiz-hint');
-  hintBtn.disabled = gameState.coins < HINT_COST;
-  hintBtn.innerHTML = `${uiIconSVG('lamp', 16)}<span>ใช้คำใบ้ (${HINT_COST} เหรียญ)</span>`;
+  const hasHint = question.hint.trim().length > 0;
+  if (!hasHint) {
+    hintBtn.disabled = true;
+    hintBtn.innerHTML = `${uiIconSVG('lamp', 16)}<span>ยังไม่มีคำใบ้</span>`;
+  } else {
+    hintBtn.disabled = gameState.coins < HINT_COST;
+    hintBtn.innerHTML = `${uiIconSVG('lamp', 16)}<span>ใช้คำใบ้ (${HINT_COST} เหรียญ)</span>`;
+  }
 
   const confirmBtn = $<HTMLButtonElement>('btn-quiz-confirm');
   confirmBtn.hidden = false;
@@ -393,7 +399,13 @@ function applyOutcomeToQuizUI(outcome: AnswerOutcome): void {
     $('quiz-feedback-status').textContent = `ยังไม่ถูกต้อง — คำตอบที่ถูกต้องคือข้อ ${OPTION_LETTERS[outcome.correctIndex]}`;
   }
 
-  $('quiz-feedback-explanation').textContent = outcome.explanation;
+  const question = activeSession.getCurrentQuestion();
+  const trimmedExplanation = outcome.explanation.trim();
+  $('quiz-feedback-explanation').textContent = trimmedExplanation.length > 0
+    ? trimmedExplanation
+    : question
+      ? `คำตอบที่ถูกต้อง: ${question.options[outcome.correctIndex]}`
+      : '';
 
   $<HTMLButtonElement>('btn-quiz-hint').disabled = true;
   $<HTMLButtonElement>('btn-quiz-confirm').hidden = true;
