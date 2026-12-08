@@ -1,11 +1,487 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Document</title>
-</head>
-<body>
-  Lorem ipsum dolor sit, amet consectetur adipisicing elit. Distinctio, doloribus. Ipsa quam a, blanditiis consectetur quod recusandae dolores sunt autem dolorum nisi repellat! In odio quod fugiat aliquid voluptatum quis.
-</body>
+<!doctype html>
+<html lang="th">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="color-scheme" content="dark" />
+    <meta name="theme-color" content="#0B1510" />
+    <title>Jingjo's Buddha Game</title>
+
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Anuphan:wght@400;500;600;700&family=IBM+Plex+Sans+Thai:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap"
+      rel="stylesheet"
+    />
+
+    <link rel="stylesheet" href="/src/styles/game.css" />
+  </head>
+
+  <body>
+    <!-- Minimal Persistent Top Bar -->
+    <header class="game-topbar">
+      <div class="game-topbar-inner">
+        <a href="index.html" class="topbar-back">
+          <svg
+            width="16"
+            height="16"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="1.75"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            aria-hidden="true"
+          >
+            <line x1="19" y1="12" x2="5" y2="12" />
+            <polyline points="12 19 5 12 12 5" />
+          </svg>
+          <span>หน้าแรกเว็บไซต์</span>
+        </a>
+
+        <span class="topbar-brand">Jingjo's Buddha Game</span>
+
+        <div class="topbar-telemetry" aria-label="สถิติผู้เล่น">
+          <span class="telemetry-pill" title="กุญแจที่สะสมได้">
+            <svg
+              width="14"
+              height="14"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="1.8"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              aria-hidden="true"
+            >
+              <circle cx="7.5" cy="15.5" r="4.5" />
+              <path d="m21 2-9.6 9.6" />
+              <path d="m15.5 7.5 3 3L22 7l-3-3" />
+            </svg>
+            <span id="header-keys">0/6</span>
+          </span>
+          <span class="telemetry-pill" title="เหรียญสะสม">
+            <svg
+              width="14"
+              height="14"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="1.8"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              aria-hidden="true"
+            >
+              <circle cx="12" cy="12" r="9" />
+              <path d="M12 7v10" />
+              <path d="M9.5 10.5c0-1 1.1-1.5 2.5-1.5s2.5.5 2.5 1.5-1.1 1.5-2.5 1.5-2.5.5-2.5 1.5 1.1 1.5 2.5 1.5 2.5-.5 2.5-1.5" />
+            </svg>
+            <span id="header-coins">0</span>
+          </span>
+        </div>
+      </div>
+    </header>
+
+    <main class="game-shell">
+      <!-- 1. HOME PAGE -->
+      <section data-page="home" class="game-page is-active" aria-labelledby="home-title">
+        <div class="bento-home">
+          <div class="bento-cell home-hero-copy">
+            <div>
+              <p class="kicker-label">เกมผจญภัยตอบคำถาม · วันมาฆบูชา</p>
+              <h1 id="home-title" class="home-title">Jingjo's Buddha Game</h1>
+              <p class="home-story">
+                ออกเดินทางสำรวจดินแดนแห่งปัญญาทั้ง 6 แห่ง เพื่อทบทวนความรู้เกี่ยวกับวันมาฆบูชา
+                พิชิตภารกิจตอบคำถามในแต่ละด่านเพื่อรวบรวมกุญแจทั้ง 6 ดอก แล้วนำไปไขหีบสมบัติแห่งธรรม
+              </p>
+            </div>
+
+            <div class="space-y-4">
+              <div class="home-actions">
+                <button id="btn-start-adventure" type="button" class="btn btn-primary">
+                  <span>เริ่มผจญภัย</span>
+                  <svg
+                    width="16"
+                    height="16"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="2"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    aria-hidden="true"
+                  >
+                    <line x1="5" y1="12" x2="19" y2="12" />
+                    <polyline points="12 5 19 12 12 19" />
+                  </svg>
+                </button>
+
+                <button id="btn-continue" type="button" class="btn btn-secondary" hidden>
+                  <span>เล่นต่อ</span>
+                </button>
+              </div>
+
+              <div id="home-reset-confirm" class="home-reset-confirm" hidden>
+                <p class="home-reset-note">
+                  พบข้อมูลการผจญภัยเดิมอยู่แล้ว ต้องการเริ่มเกมใหม่และล้างความคืบหน้าทั้งหมดหรือไม่
+                </p>
+                <div class="flex flex-wrap gap-2">
+                  <button id="btn-confirm-reset" type="button" class="btn btn-primary">
+                    ยืนยันเริ่มใหม่
+                  </button>
+                  <button id="btn-cancel-reset" type="button" class="btn btn-ghost">
+                    ยกเลิก
+                  </button>
+                </div>
+              </div>
+
+              <p id="home-status-summary" class="home-status-bar m-0"></p>
+            </div>
+          </div>
+
+          <div class="bento-cell home-art-cell">
+            <div id="hero-illustration" class="w-full"></div>
+            <div class="home-rules-strip">
+              <div class="rule-stat">
+                <span class="rule-stat-label">จำนวนภารกิจ</span>
+                <span class="rule-stat-value">6 ด่าน</span>
+              </div>
+              <div class="rule-stat">
+                <span class="rule-stat-label">เวลาต่อข้อ</span>
+                <span class="rule-stat-value">15 วินาที</span>
+              </div>
+              <div class="rule-stat">
+                <span class="rule-stat-label">เกณฑ์ผ่านด่าน</span>
+                <span class="rule-stat-value">30 / 50</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 2. MAP PAGE -->
+      <section data-page="map" class="game-page" hidden aria-labelledby="map-title">
+        <div class="page-header-row">
+          <div>
+            <p class="kicker-label">แผนที่การเดินทาง</p>
+            <h2 id="map-title" class="page-title">เลือกด่านผจญภัย</h2>
+          </div>
+          <button id="btn-map-back-home" type="button" class="btn btn-ghost">
+            กลับหน้าหลัก
+          </button>
+        </div>
+
+        <div class="map-hud-grid">
+          <div class="map-hud-cell">
+            <span class="hud-label">
+              <svg
+                width="16"
+                height="16"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="1.75"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                aria-hidden="true"
+              >
+                <circle cx="7.5" cy="15.5" r="4.5" />
+                <path d="m21 2-9.6 9.6" />
+                <path d="m15.5 7.5 3 3L22 7l-3-3" />
+              </svg>
+              <span>กุญแจที่สะสมได้</span>
+            </span>
+            <span id="map-keys-value" class="hud-value">0 / 6</span>
+          </div>
+
+          <div class="map-hud-cell">
+            <span class="hud-label">
+              <svg
+                width="16"
+                height="16"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="1.75"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                aria-hidden="true"
+              >
+                <polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2" />
+              </svg>
+              <span>คะแนนรวมสูงสุด</span>
+            </span>
+            <span id="map-score-value" class="hud-value">0 / 300</span>
+          </div>
+
+          <div class="map-hud-cell">
+            <span class="hud-label">
+              <svg
+                width="16"
+                height="16"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="1.75"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                aria-hidden="true"
+              >
+                <circle cx="12" cy="12" r="9" />
+                <path d="M12 7v10" />
+                <path d="M9.5 10.5c0-1 1.1-1.5 2.5-1.5s2.5.5 2.5 1.5-1.1 1.5-2.5 1.5-2.5.5-2.5 1.5 1.1 1.5 2.5 1.5 2.5-.5 2.5-1.5" />
+              </svg>
+              <span>เหรียญสะสม</span>
+            </span>
+            <span id="map-coins-value" class="hud-value">0</span>
+          </div>
+        </div>
+
+        <div id="map-victory-banner" class="map-victory-banner" hidden>
+          <div>
+            <p class="m-0 font-semibold text-[var(--color-accent)]">
+              สะสมกุญแจครบทั้ง 6 ดอกแล้ว
+            </p>
+            <p class="m-0 text-sm text-[var(--color-ink-muted)]">
+              พร้อมเดินทางไปยังหน้าเปิดหีบสมบัติแห่งธรรม
+            </p>
+          </div>
+          <button id="btn-map-open-chest" type="button" class="btn btn-primary">
+            เปิดหีบสมบัติแห่งธรรม
+          </button>
+        </div>
+
+        <div id="map-levels-grid" class="map-levels-grid"></div>
+      </section>
+
+      <!-- 3. QUIZ PAGE -->
+      <section data-page="quiz" class="game-page" hidden aria-labelledby="quiz-level-label">
+        <div class="quiz-shell">
+          <div class="quiz-header-bar">
+            <h2 id="quiz-level-label" class="quiz-level-label">ด่านที่ 01</h2>
+            <button id="btn-quiz-back-map" type="button" class="btn btn-ghost">
+              กลับสู่แผนที่
+            </button>
+          </div>
+
+          <div class="quiz-bento-frame">
+            <!-- Empty Question Bank Fallback -->
+            <div id="quiz-empty-state" class="quiz-empty-state" hidden>
+              <div class="empty-icon-box" aria-hidden="true">
+                <svg
+                  width="24"
+                  height="24"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="1.75"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                >
+                  <circle cx="12" cy="12" r="9" />
+                  <line x1="12" y1="8" x2="12" y2="12" />
+                  <line x1="12" y1="16" x2="12.01" y2="16" />
+                </svg>
+              </div>
+              <h3 class="m-0 text-xl font-bold text-[var(--color-ink)]">
+                ด่าน <span id="quiz-empty-level-name"></span> ยังไม่มีคลังคำถาม
+              </h3>
+              <p class="m-0 max-w-[46ch] text-sm text-[var(--color-ink-muted)]">
+                ระบบเกมพร้อมใช้งานแล้ว แต่ยังไม่ได้เพิ่มชุดคำถามสำหรับด่านนี้
+                กรุณารอคำถามจากผู้จัดทำแล้วลองเข้าเล่นใหม่อีกครั้ง
+              </p>
+              <button id="btn-empty-back-map" type="button" class="btn btn-primary mt-2">
+                กลับสู่แผนที่
+              </button>
+            </div>
+
+            <!-- Active Quiz Panel -->
+            <div id="quiz-active-panel" hidden>
+              <div class="quiz-hud-row">
+                <div class="quiz-hud-cell">
+                  <span class="quiz-hud-cap">ความคืบหน้า</span>
+                  <span id="quiz-progress-text" class="quiz-hud-val">ข้อที่ 1 / 5</span>
+                </div>
+                <div id="quiz-timer-box" class="quiz-hud-cell">
+                  <span class="quiz-hud-cap">เวลาที่เหลือ</span>
+                  <span id="quiz-timer-text" class="quiz-hud-val">15 วินาที</span>
+                </div>
+                <div class="quiz-hud-cell">
+                  <span class="quiz-hud-cap">คะแนนด่านนี้</span>
+                  <span id="quiz-score-text" class="quiz-hud-val">0 คะแนน</span>
+                </div>
+                <div class="quiz-hud-cell">
+                  <span class="quiz-hud-cap">เหรียญคงเหลือ</span>
+                  <span id="quiz-coins-text" class="quiz-hud-val">0 เหรียญ</span>
+                </div>
+              </div>
+
+              <div class="quiz-timer-track" aria-hidden="true">
+                <div id="quiz-timer-bar" class="quiz-timer-bar"></div>
+              </div>
+
+              <div class="quiz-body">
+                <h3 id="quiz-question-text" class="quiz-question-text"></h3>
+
+                <div id="quiz-hint-box" class="quiz-hint-box" hidden>
+                  <span class="font-semibold text-[var(--color-accent)]">คำใบ้: </span>
+                  <span id="quiz-hint-text"></span>
+                </div>
+
+                <div id="quiz-options-grid" class="quiz-options-grid"></div>
+
+                <div id="quiz-feedback-box" class="quiz-feedback-box" hidden>
+                  <p id="quiz-feedback-status" class="quiz-feedback-status"></p>
+                  <p id="quiz-feedback-explanation" class="quiz-feedback-explanation"></p>
+                </div>
+
+                <div class="quiz-action-bar">
+                  <button id="btn-quiz-hint" type="button" class="btn btn-secondary">
+                    ใช้คำใบ้ (5 เหรียญ)
+                  </button>
+
+                  <div class="flex flex-wrap gap-2">
+                    <button id="btn-quiz-confirm" type="button" class="btn btn-primary" disabled>
+                      ยืนยันคำตอบ
+                    </button>
+                    <button id="btn-quiz-next" type="button" class="btn btn-primary" hidden>
+                      ข้อถัดไป
+                    </button>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 4. RESULT PAGE -->
+      <section data-page="result" class="game-page" hidden aria-labelledby="result-heading">
+        <div class="result-shell">
+          <div class="result-hero">
+            <p id="result-level-name" class="kicker-label">ด่านที่ 01</p>
+            <span id="result-status-badge" class="result-badge is-pass">ผ่านด่านสำเร็จ</span>
+            <h2 id="result-heading" class="page-title">สรุปผลคะแนน</h2>
+            <p id="result-note" class="mt-2 mb-0 text-sm text-[var(--color-ink-muted)]"></p>
+          </div>
+
+          <div class="result-stats-grid">
+            <div class="result-stat-cell">
+              <span class="quiz-hud-cap">คะแนนที่ได้</span>
+              <span id="result-score-value" class="quiz-hud-val">0 / 50</span>
+            </div>
+            <div class="result-stat-cell">
+              <span class="quiz-hud-cap">ตอบถูก</span>
+              <span id="result-correct-value" class="quiz-hud-val">0</span>
+            </div>
+            <div class="result-stat-cell">
+              <span class="quiz-hud-cap">ตอบผิด</span>
+              <span id="result-wrong-value" class="quiz-hud-val">0</span>
+            </div>
+            <div class="result-stat-cell">
+              <span class="quiz-hud-cap">เหรียญที่ได้รับ</span>
+              <span id="result-coins-value" class="quiz-hud-val">+0</span>
+            </div>
+            <div class="result-stat-cell">
+              <span class="quiz-hud-cap">คะแนนสูงสุดด่านนี้</span>
+              <span id="result-best-value" class="quiz-hud-val">0 / 50</span>
+            </div>
+          </div>
+
+          <div id="result-key-box" class="result-key-box">
+            <div class="result-key-icon" aria-hidden="true">
+              <svg
+                width="20"
+                height="20"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="1.8"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              >
+                <circle cx="7.5" cy="15.5" r="4.5" />
+                <path d="m21 2-9.6 9.6" />
+                <path d="m15.5 7.5 3 3L22 7l-3-3" />
+              </svg>
+            </div>
+            <div>
+              <p id="result-key-title" class="m-0 font-semibold text-[var(--color-ink)]"></p>
+              <p id="result-key-desc" class="m-0 text-sm text-[var(--color-ink-muted)]"></p>
+            </div>
+          </div>
+
+          <div class="result-actions">
+            <button id="btn-result-back-map" type="button" class="btn btn-secondary">
+              กลับสู่แผนที่
+            </button>
+            <button id="btn-result-replay" type="button" class="btn btn-primary" hidden>
+              เล่นอีกครั้ง
+            </button>
+            <button id="btn-result-victory" type="button" class="btn btn-primary" hidden>
+              เปิดหีบสมบัติแห่งธรรม
+            </button>
+          </div>
+        </div>
+      </section>
+
+      <!-- 5. VICTORY PAGE -->
+      <section data-page="victory" class="game-page" hidden aria-labelledby="victory-title">
+        <div class="victory-shell">
+          <div class="victory-stage">
+            <p class="kicker-label">จุดหมายสุดท้ายแห่งการผจญภัย</p>
+            <h2 id="victory-title" class="page-title">หีบสมบัติแห่งธรรม</h2>
+            <p id="victory-subtitle" class="mt-2 mb-4 max-w-[54ch] text-sm text-[var(--color-ink-muted)]">
+              คุณสะสมกุญแจครบทั้ง 6 ดอกแล้ว กดที่หีบสมบัติหรือปุ่มด้านล่างเพื่อไขหีบสมบัติแห่งธรรม
+            </p>
+
+            <div
+              id="victory-chest-stage"
+              class="chest-stage-btn"
+              role="button"
+              tabindex="0"
+              aria-label="เปิดหีบสมบัติแห่งธรรม"
+            ></div>
+
+            <button id="btn-open-chest" type="button" class="btn btn-primary mt-4">
+              ไขหีบสมบัติแห่งธรรม
+            </button>
+
+            <div id="victory-congrats-box" class="victory-congrats-box" hidden>
+              <h3 class="m-0 mb-1 text-xl font-bold text-[var(--color-accent)]">
+                ขอแสดงความยินดี! คุณพิชิต Jingjo's Buddha Game สำเร็จแล้ว
+              </h3>
+              <p class="m-0 text-sm text-[var(--color-ink)]">
+                คุณได้ผ่านทุกภารกิจและรวบรวมกุญแจทั้ง 6 ดอกเพื่อเปิดหีบสมบัติแห่งธรรมในวันมาฆบูชาเรียบร้อยแล้ว
+              </p>
+            </div>
+          </div>
+
+          <div class="victory-summary-grid">
+            <div class="victory-summary-cell">
+              <span class="quiz-hud-cap">คะแนนรวมทั้งหมด</span>
+              <span id="victory-score-count" class="quiz-hud-val text-xl">0 / 300</span>
+            </div>
+            <div class="victory-summary-cell">
+              <span class="quiz-hud-cap">เหรียญสะสมทั้งหมด</span>
+              <span id="victory-coins-count" class="quiz-hud-val text-xl">0</span>
+            </div>
+            <div class="victory-summary-cell">
+              <span class="quiz-hud-cap">กุญแจที่เก็บได้</span>
+              <span id="victory-keys-count" class="quiz-hud-val text-xl">0 / 6</span>
+            </div>
+          </div>
+
+          <div class="victory-footer">
+            <button id="btn-victory-back-home" type="button" class="btn btn-secondary">
+              กลับสู่หน้าหลัก
+            </button>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <script type="module" src="/src/ts/game/main.ts"></script>
+  </body>
 </html>
