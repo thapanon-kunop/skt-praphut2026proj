@@ -1,11 +1,142 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Document</title>
-</head>
-<body>
-  Lorem ipsum dolor sit, amet consectetur adipisicing elit. Distinctio, doloribus. Ipsa quam a, blanditiis consectetur quod recusandae dolores sunt autem dolorum nisi repellat! In odio quod fugiat aliquid voluptatum quis.
-</body>
+<!doctype html>
+<html lang="th">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="color-scheme" content="dark" />
+    <meta name="theme-color" content="#0a0c0b" />
+    <title>Jingjo's Buddha Game</title>
+
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,600;1,9..144,400&family=Noto+Sans+Thai:wght@300;400;500;600&family=Noto+Serif+Thai:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+
+    <link rel="stylesheet" href="/src/styles/landing.css" />
+  </head>
+
+  <body
+    class="m-0 min-h-screen bg-bg text-ink font-sans-th leading-[1.7] antialiased overflow-x-hidden"
+  >
+    <div class="backdrop" aria-hidden="true"></div>
+
+    <main class="relative z-[1] max-w-[1040px] mx-auto px-6">
+      <!-- HERO -->
+      <section
+        class="min-h-[92vh] flex flex-col items-center justify-center text-center py-24"
+        aria-labelledby="site-title"
+      >
+        <p
+          class="reveal mb-5 text-[0.72rem] font-medium tracking-[0.28em] uppercase text-gold"
+        >
+          วันมาฆบูชา &nbsp;·&nbsp; MAKHA BUCHA DAY
+        </p>
+
+        <h1
+          id="site-title"
+          class="reveal font-display font-semibold text-5xl sm:text-7xl lg:text-8xl leading-[1.05] tracking-tight text-ink"
+          style="--d: 80ms"
+        >
+          Jingjo's<br />
+          <span
+            class="italic font-normal bg-[linear-gradient(100deg,var(--color-gold-deep),var(--color-gold-bright)_45%,var(--color-gold)_70%,var(--color-gold-deep))] bg-clip-text text-transparent"
+          >
+            Buddha Game
+          </span>
+        </h1>
+
+        <div
+          class="reveal flex items-center gap-3.5 my-8"
+          style="--d: 160ms"
+          aria-hidden="true"
+        >
+          <span
+            class="w-[72px] h-px bg-[linear-gradient(90deg,transparent,var(--color-gold))]"
+          ></span>
+          <i class="block w-[7px] h-[7px] bg-gold rotate-45"></i>
+          <span
+            class="w-[72px] h-px bg-[linear-gradient(90deg,transparent,var(--color-gold))] [transform:scaleX(-1)]"
+          ></span>
+        </div>
+
+        <p
+          class="reveal max-w-[34rem] text-base sm:text-lg font-light text-ink-muted"
+          style="--d: 220ms"
+        >
+          รายวิชา พระพุทธศาสนา 4 (ส22106) <br />
+          เสนอ ครู x----x
+        </p>
+
+        <div
+          class="reveal flex flex-wrap items-center justify-center gap-4 mt-11 w-full sm:w-auto"
+          style="--d: 300ms"
+        >
+          <!-- Update these two hrefs if the Game or Information sections move. -->
+          <a
+            href="game.html"
+            class="group inline-flex w-full sm:w-auto items-center justify-center gap-2.5 rounded-sm px-11 py-[18px] text-[1.1rem] font-semibold text-[#15110a] bg-[linear-gradient(135deg,var(--color-gold-bright),var(--color-gold)_55%,var(--color-gold-deep))] shadow-[0_0_0_1px_rgb(230_199_118/0.5),0_10px_40px_-10px_rgb(201_162_74/0.55)] transition-all duration-300 ease-out hover:-translate-y-0.5 hover:shadow-[0_0_0_1px_var(--color-gold-bright),0_16px_48px_-10px_rgb(201_162_74/0.75)]"
+          >
+            <span>เล่นเกม</span>
+            <svg
+              class="w-[18px] h-[18px] transition-transform duration-300 group-hover:translate-x-1"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+              aria-hidden="true"
+            >
+              <line x1="5" y1="12" x2="19" y2="12" />
+              <polyline points="12 5 19 12 12 19" />
+            </svg>
+          </a>
+          <a
+            href="info.html"
+            class="inline-flex w-full sm:w-auto items-center justify-center rounded-sm px-8 py-3.5 text-[0.95rem] font-medium text-ink border border-line transition-colors duration-300 hover:border-gold hover:text-gold-bright hover:bg-gold/[0.06]"
+          >
+            อ่านข้อมูล
+          </a>
+        </div>
+      </section>
+
+      <!-- MEMBERS (inline rows: photo — line — name) -->
+      <section class="py-24" aria-labelledby="members-title">
+        <header
+          class="reveal text-center mb-14 pt-12 border-t border-line-soft"
+        >
+          <p
+            class="mb-2 text-[0.72rem] font-medium tracking-[0.28em] uppercase text-gold"
+          >
+            ระดับชั้น x---x
+          </p>
+          <h2
+            id="members-title"
+            class="font-serif-th font-semibold text-2xl sm:text-3xl text-ink"
+          >
+            สมาชิกในกลุ่ม
+          </h2>
+        </header>
+
+        <ul
+          id="member-grid"
+          class="grid grid-cols-1 md:grid-cols-2 gap-x-14"
+        ></ul>
+      </section>
+    </main>
+
+    <footer
+      class="relative z-[1] flex justify-center items-center gap-3 px-6 py-10 border-t border-line-soft text-[0.78rem] text-ink-muted"
+    >
+      <span>Jingjo's Buddha Game</span>
+      <span
+        class="w-[3px] h-[3px] rounded-full bg-gold"
+        aria-hidden="true"
+      ></span>
+      <span>โรงเรียน x---x ชั้น x---x</span>
+    </footer>
+
+    <script type="module" src="/src/ts/landing.ts"></script>
+  </body>
 </html>

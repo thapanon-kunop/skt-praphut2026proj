@@ -1,0 +1,634 @@
+<!doctype html>
+<html lang="th">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="color-scheme" content="dark" />
+    <meta name="theme-color" content="#0A0C0B" />
+    <title>เนื้อหาวันมาฆบูชา</title>
+
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Anuphan:wght@400;500;600;700&family=IBM+Plex+Sans+Thai:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap"
+      rel="stylesheet"
+    />
+
+    <link rel="stylesheet" href="/src/styles/info.css" />
+  </head>
+
+  <body>
+    <header class="top-bar">
+      <div class="top-bar-inner">
+        <a href="index.html" class="top-link top-link--left">
+          <svg
+            width="16"
+            height="16"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="1.75"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            aria-hidden="true"
+          >
+            <line x1="19" y1="12" x2="5" y2="12" />
+            <polyline points="12 19 5 12 12 5" />
+          </svg>
+          <span>กลับหน้าหลัก</span>
+        </a>
+
+        <span class="top-title">เนื้อหาวันมาฆบูชา</span>
+
+        <a href="game.html" class="top-link top-link--right">
+          <span>ไปเล่นเกม</span>
+          <svg
+            width="16"
+            height="16"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="1.75"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            aria-hidden="true"
+          >
+            <line x1="5" y1="12" x2="19" y2="12" />
+            <polyline points="12 5 19 12 12 19" />
+          </svg>
+        </a>
+      </div>
+
+      <div
+        id="reading-progress"
+        class="reading-progress"
+        aria-hidden="true"
+      ></div>
+    </header>
+
+    <!-- Mobile Sticky Chapter Strip (< 1024px) -->
+    <nav class="mobile-chapters" aria-label="สารบัญบทเรียน">
+      <div class="mobile-chapters-track">
+        <a
+          href="#chaturongkhasannibat"
+          class="mobile-chapter-link"
+          data-chapter-link="chaturongkhasannibat"
+        >
+          <span class="mono-index">01</span>
+          <span>จาตุรงคสันนิบาต</span>
+        </a>
+        <a
+          href="#ovada-patimokkha"
+          class="mobile-chapter-link"
+          data-chapter-link="ovada-patimokkha"
+        >
+          <span class="mono-index">02</span>
+          <span>โอวาทปาติโมกข์</span>
+        </a>
+        <a
+          href="#buddhist-activities"
+          class="mobile-chapter-link"
+          data-chapter-link="buddhist-activities"
+        >
+          <span class="mono-index">03</span>
+          <span>กิจกรรมทางพระพุทธศาสนา</span>
+        </a>
+        <a
+          href="#other-activities"
+          class="mobile-chapter-link"
+          data-chapter-link="other-activities"
+        >
+          <span class="mono-index">04</span>
+          <span>กิจกรรมบำเพ็ญประโยชน์อื่นๆ</span>
+        </a>
+      </div>
+    </nav>
+
+    <div class="swiss-shell">
+      <!-- Desktop Sticky Chapter Rail (>= 1024px) -->
+      <aside class="chapter-rail" aria-label="สารบัญเนื้อหา">
+        <div class="chapter-rail-sticky">
+          <p class="rail-heading">สารบัญเนื้อหา</p>
+          <nav class="rail-nav">
+            <a
+              href="#chaturongkhasannibat"
+              class="rail-link"
+              data-chapter-link="chaturongkhasannibat"
+            >
+              <span class="mono-index">01</span>
+              <span>จาตุรงคสันนิบาต</span>
+            </a>
+            <a
+              href="#ovada-patimokkha"
+              class="rail-link"
+              data-chapter-link="ovada-patimokkha"
+            >
+              <span class="mono-index">02</span>
+              <span>โอวาทปาติโมกข์</span>
+            </a>
+            <a
+              href="#buddhist-activities"
+              class="rail-link"
+              data-chapter-link="buddhist-activities"
+            >
+              <span class="mono-index">03</span>
+              <span>กิจกรรมทางพระพุทธศาสนา</span>
+            </a>
+            <a
+              href="#other-activities"
+              class="rail-link"
+              data-chapter-link="other-activities"
+            >
+              <span class="mono-index">04</span>
+              <span>กิจกรรมบำเพ็ญประโยชน์อื่นๆ</span>
+            </a>
+          </nav>
+        </div>
+      </aside>
+
+      <!-- Main Reading Column -->
+      <main class="content-column">
+        <!-- Editorial Masthead -->
+        <section class="masthead" aria-labelledby="page-title">
+          <p class="masthead-kicker">วันขึ้น <span class="mono-num">15</span> ค่ำ เดือน <span class="mono-num">3</span></p>
+          <h1 id="page-title" class="display-title">วันมาฆบูชา</h1>
+          <p class="lead-copy">
+            ตรงกับวันขึ้น <span class="mono-num">15</span> ค่ำ เดือน <span class="mono-num">3</span>
+            เป็นวันที่พระพุทธเจ้าทรงแสดงหลักธรรมที่มีชื่อว่า
+            <strong>“โอวาทปาติโมกข์”</strong>
+            ณ วัดวิหารเวฬุวัน เมืองราชคฤห์ แคว้นมคธ
+            โดยเกิดเหตุการณ์มหัศจรรย์ขึ้น <span class="mono-num">4</span> ประการเรียกว่า
+            “จาตุรงคสันนิบาต”
+          </p>
+
+          <dl class="fact-strip">
+            <div class="fact-cell">
+              <dt class="fact-label">วันสำคัญ</dt>
+              <dd class="fact-value m-0">
+                วันขึ้น <span class="mono-num">15</span> ค่ำ เดือน <span class="mono-num">3</span>
+              </dd>
+            </div>
+            <div class="fact-cell">
+              <dt class="fact-label">สถานที่</dt>
+              <dd class="fact-value m-0">วัดวิหารเวฬุวัน เมืองราชคฤห์ แคว้นมคธ</dd>
+            </div>
+            <div class="fact-cell">
+              <dt class="fact-label">หลักธรรม</dt>
+              <dd class="fact-value m-0">โอวาทปาติโมกข์</dd>
+            </div>
+            <div class="fact-cell">
+              <dt class="fact-label">เหตุการณ์</dt>
+              <dd class="fact-value m-0">
+                จาตุรงคสันนิบาต <span class="mono-num">4</span> ประการ
+              </dd>
+            </div>
+          </dl>
+        </section>
+
+        <!-- Chapter 01: จาตุรงคสันนิบาต -->
+        <section
+          id="chaturongkhasannibat"
+          class="chapter"
+          data-chapter
+          aria-labelledby="heading-chaturongkhasannibat"
+        >
+          <header class="chapter-header">
+            <span class="chapter-index">01</span>
+            <h2 id="heading-chaturongkhasannibat" class="chapter-title">
+              จาตุรงคสันนิบาต
+            </h2>
+          </header>
+
+          <p class="chapter-intro">
+            หมายถึง เหตุการณ์มหัศจรรย์ <span class="mono-num">4</span> ประการในวันมาฆบูชา
+            โดยคำว่า จาตุรงคสันนิบาต แปลว่า การประชุมพร้อมกันแห่งองค์สี่ โดยมาจากคำว่า
+          </p>
+
+          <div class="etymology-grid" role="list" aria-label="รากศัพท์ของคำว่าจาตุรงคสันนิบาต">
+            <div class="etymology-cell" role="listitem">
+              <span class="etymology-term">จาตุร</span>
+              <span class="etymology-meaning"><span class="mono-num">=</span> สี่</span>
+            </div>
+            <div class="etymology-cell" role="listitem">
+              <span class="etymology-term">องค์</span>
+              <span class="etymology-meaning"><span class="mono-num">=</span> ส่วนประกอบ</span>
+            </div>
+            <div class="etymology-cell" role="listitem">
+              <span class="etymology-term">สันนิบาต</span>
+              <span class="etymology-meaning"><span class="mono-num">=</span> การประชุม</span>
+            </div>
+          </div>
+
+          <div class="subsection-header">
+            <h3 class="subsection-title">โดยมีองค์ประกอบดังนี้</h3>
+          </div>
+
+          <ol class="numbered-rows">
+            <li class="numbered-row">
+              <span class="numbered-row-code">01</span>
+              <p class="numbered-row-text">
+                พระสงฆ์ <span class="mono-num">1,250</span> รูปมาประชุมกันโดยมิได้นัดหมาย
+              </p>
+            </li>
+            <li class="numbered-row">
+              <span class="numbered-row-code">02</span>
+              <p class="numbered-row-text">
+                พระสงฆ์ทั้งหมดได้รับการบวชแบบ เอหิภิกขุอุปสัมปทา คือ การได้รับการบวชโดยตรงจากพระพุทธเจ้า
+              </p>
+            </li>
+            <li class="numbered-row">
+              <span class="numbered-row-code">03</span>
+              <p class="numbered-row-text">พระสงฆ์ทั้งหมดล้วนเป็นพระอรหันต์</p>
+            </li>
+            <li class="numbered-row">
+              <span class="numbered-row-code">04</span>
+              <p class="numbered-row-text">
+                เป็นวันเพ็ญขึ้น <span class="mono-num">15</span> ค่ำ เดือน <span class="mono-num">3</span> ที่พระจันทร์เสวยมาฆฤกษ์
+              </p>
+            </li>
+          </ol>
+        </section>
+
+        <!-- Chapter 02: โอวาทปาติโมกข์ -->
+        <section
+          id="ovada-patimokkha"
+          class="chapter"
+          data-chapter
+          aria-labelledby="heading-ovada-patimokkha"
+        >
+          <header class="chapter-header">
+            <span class="chapter-index">02</span>
+            <h2 id="heading-ovada-patimokkha" class="chapter-title">
+              โอวาทปาติโมกข์
+            </h2>
+          </header>
+
+          <p class="chapter-intro">
+            หลักคำสอนที่เป็นหัวใจสำคัญของพระพุทธศาสนา โดยมีหลักการ
+            <span class="mono-num">3</span> อุดมการณ์ <span class="mono-num">4</span> และวิธีการ
+            <span class="mono-num">6</span>
+          </p>
+
+          <nav class="anchor-pills" aria-label="หัวข้อย่อยของโอวาทปาติโมกข์">
+            <a href="#principles-3" class="anchor-link">
+              <span class="mono-index">3</span>
+              <span>หลักการ 3</span>
+            </a>
+            <a href="#ideals-4" class="anchor-link">
+              <span class="mono-index">4</span>
+              <span>อุดมการณ์ 4</span>
+            </a>
+            <a href="#methods-6" class="anchor-link">
+              <span class="mono-index">6</span>
+              <span>วิธีการ 6</span>
+            </a>
+          </nav>
+
+          <!-- หลักการ 3 -->
+          <div id="principles-3" class="subsection-block">
+            <div class="subsection-header">
+              <h3 class="subsection-title">หลักการ <span class="mono-num">3</span></h3>
+              <p class="subsection-note">
+                สำคัญที่สุด เพราะเปรียบเสมือนเป็นแก่นที่สำคัญพระพุทธศาสนา
+              </p>
+            </div>
+
+            <ol class="principles-list">
+              <li class="principle-item">
+                <span class="numbered-row-code">01</span>
+                <div>
+                  <h4 class="principle-title">ไม่ทำความชั่วทั้งปวง</h4>
+                  <p class="principle-desc">
+                    งดเว้นจากการเบียดเบียนตนเองและผู้อื่น ทั้งกาย วาจา และใจ
+                  </p>
+                </div>
+              </li>
+              <li class="principle-item">
+                <span class="numbered-row-code">02</span>
+                <div>
+                  <h4 class="principle-title">ทำความดีให้ถึงพร้อม</h4>
+                  <p class="principle-desc">
+                    หมั่นการสร้างประโยชน์และพัฒนาตนเองให้มีคุณธรรม เช่นการมีเมตตา การทำหน้าที่ของตนเองให้ดีที่สุด
+                  </p>
+                </div>
+              </li>
+              <li class="principle-item">
+                <span class="numbered-row-code">03</span>
+                <div>
+                  <h4 class="principle-title">ทำจิตใจให้บริสุทธิ์ผ่องใส</h4>
+                  <p class="principle-desc">
+                    ฝึกฝนจิตใจให้มีสติ สมาธิ และปัญญา
+                  </p>
+                </div>
+              </li>
+            </ol>
+          </div>
+
+          <!-- อุดมการณ์ 4 -->
+          <div id="ideals-4" class="subsection-block">
+            <div class="subsection-header">
+              <h3 class="subsection-title">อุดมการณ์ <span class="mono-num">4</span></h3>
+              <p class="subsection-note">เปรียบเสมือนทัศนคติและคุณธรรม</p>
+            </div>
+
+            <ol class="matrix-2x2">
+              <li class="matrix-cell">
+                <div class="cell-head">
+                  <span class="numbered-row-code">01</span>
+                  <h4 class="cell-title">ขันติ</h4>
+                </div>
+                <p class="cell-desc">
+                  ความอดทน ต่อความยากลำบาก รวมถึงอารมณ์
+                </p>
+              </li>
+              <li class="matrix-cell">
+                <div class="cell-head">
+                  <span class="numbered-row-code">02</span>
+                  <h4 class="cell-title">อหิงสา</h4>
+                </div>
+                <p class="cell-desc">
+                  ความไม่เบียดเบียน ไม่สร้างความเดือดร้อนต่อตนเองและผู้อื่น
+                </p>
+              </li>
+              <li class="matrix-cell">
+                <div class="cell-head">
+                  <span class="numbered-row-code">03</span>
+                  <h4 class="cell-title">ความสงบ</h4>
+                </div>
+                <p class="cell-desc">
+                  การฝึกตนให้เป็นผู้ที่มีจิตใจสงบ เยือกเย็น ไม่ตกเป็นทาสของกิเลส
+                </p>
+              </li>
+              <li class="matrix-cell">
+                <div class="cell-head">
+                  <span class="numbered-row-code">04</span>
+                  <h4 class="cell-title">ความนิพพาน</h4>
+                </div>
+                <p class="cell-desc">
+                  การหลุดจากวัฏสงสาร เข้าถึงความสุขที่แท้จริงและยั่งยืน
+                </p>
+              </li>
+            </ol>
+          </div>
+
+          <!-- วิธีการ 6 -->
+          <div id="methods-6" class="subsection-block">
+            <div class="subsection-header">
+              <h3 class="subsection-title">วิธีการ <span class="mono-num">6</span></h3>
+              <p class="subsection-note">เปรียบเสมือนเครื่องมือหรือคู่มือปฏิบัติ</p>
+            </div>
+
+            <ol class="methods-grid">
+              <li class="matrix-cell">
+                <div class="cell-head">
+                  <span class="numbered-row-code">01</span>
+                  <h4 class="cell-title">การไม่ว่าร้าย</h4>
+                </div>
+                <p class="cell-desc">
+                  ไม่พูดจาให้ร้าย นินทา ส่อเสียด เหยียดหยามผู้อื่น
+                </p>
+              </li>
+              <li class="matrix-cell">
+                <div class="cell-head">
+                  <span class="numbered-row-code">02</span>
+                  <h4 class="cell-title">การไม่ทำร้าย</h4>
+                </div>
+                <p class="cell-desc">
+                  ไม่เบียดเบียน ไม่ทำร้ายร่างกายจิตใจทั้งคนและสัตว์
+                </p>
+              </li>
+              <li class="matrix-cell">
+                <div class="cell-head">
+                  <span class="numbered-row-code">03</span>
+                  <h4 class="cell-title">การสำรวมในปาติโมกข์</h4>
+                </div>
+                <p class="cell-desc">
+                  รักษาระเบียบวินัย เคารพกฎกติกาของสังคม รวมถึงการประพฤติตนอยู่ในศีลธรรมอันดี
+                </p>
+              </li>
+              <li class="matrix-cell">
+                <div class="cell-head">
+                  <span class="numbered-row-code">04</span>
+                  <h4 class="cell-title">การรู้จักประมาณในการบริโภค</h4>
+                </div>
+                <p class="cell-desc">
+                  รู้จักการใช้สอยอย่างประหยัด ไม่ฟุ่มเฟือยหรือโลภมากเกินไป
+                </p>
+              </li>
+              <li class="matrix-cell">
+                <div class="cell-head">
+                  <span class="numbered-row-code">05</span>
+                  <h4 class="cell-title">การอยู่ในที่อันสงัด</h4>
+                </div>
+                <p class="cell-desc">
+                  รู้จักการหาที่สงบ เพื่อใช้ในการพักผ่อน ทบทวนตนเอง รวมถึงหลีกเลี่ยงสิ่งที่ทำให้จิตใจฟุ้งซ่าน
+                </p>
+              </li>
+              <li class="matrix-cell">
+                <div class="cell-head">
+                  <span class="numbered-row-code">06</span>
+                  <h4 class="cell-title">การหมั่นประกอบความเพียรในอธิจิต</h4>
+                </div>
+                <p class="cell-desc">
+                  ฝึกฝนและพัฒนาจิตให้สงบ มั่นคง มีสมาธิ และมีสติรู้เท่าทันอารมณ์อยู่เสมอ
+                </p>
+              </li>
+            </ol>
+          </div>
+        </section>
+
+        <!-- Chapter 03: กิจกรรมทางพระพุทธศาสนา -->
+        <section
+          id="buddhist-activities"
+          class="chapter"
+          data-chapter
+          aria-labelledby="heading-buddhist-activities"
+        >
+          <header class="chapter-header">
+            <span class="chapter-index">03</span>
+            <h2 id="heading-buddhist-activities" class="chapter-title">
+              กิจกรรมทางพระพุทธศาสนา ของพระพุทธศาสนิกชนในวันมาฆบูชา
+            </h2>
+          </header>
+
+          <div class="schedule-list">
+            <!-- ช่วงเช้า -->
+            <div class="schedule-band">
+              <div class="schedule-time">
+                <svg
+                  class="schedule-time-icon"
+                  width="18"
+                  height="18"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="1.75"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  aria-hidden="true"
+                >
+                  <path d="M12 2v4" />
+                  <path d="m4.93 10.93 1.41 1.41" />
+                  <path d="M2 18h2" />
+                  <path d="M20 18h2" />
+                  <path d="m19.07 10.93-1.41 1.41" />
+                  <path d="M22 22H2" />
+                  <path d="M8 18a4 4 0 0 1 8 0" />
+                </svg>
+                <h3 class="schedule-time-label">ช่วงเช้า</h3>
+              </div>
+
+              <ul class="activity-list">
+                <li class="activity-item">
+                  <h4 class="activity-title">ทำบุญตักบาตร</h4>
+                  <p class="activity-desc">
+                    เตรียมอาหารคาวหวาน ดอกไม้ ธูปเทียน ไปร่วมตักบาตรที่วัดใกล้บ้าน
+                  </p>
+                </li>
+                <li class="activity-item">
+                  <h4 class="activity-title">ถวายสังฆทานและภัตตาหาร</h4>
+                  <p class="activity-desc">
+                    นำเครื่องไทยธรรมและอาหารไปถวายแด่พระสงฆ์
+                  </p>
+                </li>
+                <li class="activity-item">
+                  <h4 class="activity-title">ปล่อยนกปล่อยปลาหรือไถ่ชีวิต</h4>
+                  <p class="activity-desc">การต่อชีวิตของสัตว์อื่นๆ</p>
+                </li>
+              </ul>
+            </div>
+
+            <!-- ช่วงกลางวัน -->
+            <div class="schedule-band">
+              <div class="schedule-time">
+                <svg
+                  class="schedule-time-icon"
+                  width="18"
+                  height="18"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="1.75"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  aria-hidden="true"
+                >
+                  <circle cx="12" cy="12" r="4" />
+                  <path d="M12 2v2" />
+                  <path d="M12 20v2" />
+                  <path d="m4.93 4.93 1.41 1.41" />
+                  <path d="m17.66 17.66 1.41 1.41" />
+                  <path d="M2 12h2" />
+                  <path d="M20 12h2" />
+                  <path d="m6.34 17.66-1.41 1.41" />
+                  <path d="m19.07 4.93-1.41 1.41" />
+                </svg>
+                <h3 class="schedule-time-label">ช่วงกลางวัน</h3>
+              </div>
+
+              <ul class="activity-list">
+                <li class="activity-item">
+                  <h4 class="activity-title">สมาทานศีล</h4>
+                  <p class="activity-desc">
+                    รักษาศีล <span class="mono-num">5</span> ศีล <span class="mono-num">8</span> นุ่งขาวห่มขาว
+                  </p>
+                </li>
+                <li class="activity-item">
+                  <h4 class="activity-title">ฟังธรรมเทศนา</h4>
+                  <p class="activity-desc">
+                    เข้าร่วมฟังธรรมที่วัดเพื่อทบทวน “โอวาทปาติโมกข์” และทำความเข้าใจแก่นแท้ของพระพุทธศาสนา
+                  </p>
+                </li>
+                <li class="activity-item">
+                  <h4 class="activity-title">ทำจิตใจให้สงบ</h4>
+                  <p class="activity-desc">
+                    นั่งสมาธิ เดินจงกรม หรือสวดมนต์เพื่อฝึกจิตใจให้ผ่องใส
+                  </p>
+                </li>
+              </ul>
+            </div>
+
+            <!-- ช่วงเย็นหรือค่ำ -->
+            <div class="schedule-band">
+              <div class="schedule-time">
+                <svg
+                  class="schedule-time-icon"
+                  width="18"
+                  height="18"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="1.75"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  aria-hidden="true"
+                >
+                  <path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z" />
+                </svg>
+                <h3 class="schedule-time-label">ช่วงเย็นหรือค่ำ</h3>
+              </div>
+
+              <ul class="activity-list">
+                <li class="activity-item">
+                  <h4 class="activity-title">เวียนเทียนรอบพระอุโบสถ</h4>
+                  <p class="activity-desc">
+                    เตรียมดอกไม้ธูปเทียน เดินเวียนขวารอบพระอุโบสถหรือพระเจดีย์จำนวน
+                    <span class="mono-num">3</span> รอบ เพื่อบูชาพระพุทธ พระธรรม พระสงฆ์
+                    พร้อมทั้งระลึกคุณของพระรัตนตรัยในแต่ละรอบ
+                  </p>
+                </li>
+              </ul>
+            </div>
+          </div>
+        </section>
+
+        <!-- Chapter 04: กิจกรรมบำเพ็ญประโยชน์อื่นๆ -->
+        <section
+          id="other-activities"
+          class="chapter"
+          data-chapter
+          aria-labelledby="heading-other-activities"
+        >
+          <header class="chapter-header">
+            <span class="chapter-index">04</span>
+            <h2 id="heading-other-activities" class="chapter-title">
+              กิจกรรมบำเพ็ญประโยชน์อื่นๆ
+            </h2>
+          </header>
+
+          <ul class="other-grid">
+            <li class="other-cell">
+              <div class="cell-head">
+                <span class="numbered-row-code">01</span>
+                <h3 class="cell-title">ทำความสะอาดวัด</h3>
+              </div>
+            </li>
+            <li class="other-cell">
+              <div class="cell-head">
+                <span class="numbered-row-code">02</span>
+                <h3 class="cell-title">แสดงความกตัญญู</h3>
+              </div>
+              <p class="cell-desc mt-2">
+                เนื่องจากวันมาฆบูชา ตรงกับวันกตัญญูแห่งชาติ ชาวพุทธจึงนิยมไปเยี่ยม ดูแล
+                และขอพรจากพ่อแม่และผู้มีพระคุณ
+              </p>
+            </li>
+          </ul>
+        </section>
+      </main>
+    </div>
+
+    <footer class="site-footer">
+      <div class="footer-inner">
+        <span class="footer-label">เนื้อหาวันมาฆบูชา</span>
+        <nav class="footer-nav" aria-label="ลิงก์ท้ายหน้า">
+          <a href="index.html" class="footer-link">กลับหน้าหลัก</a>
+          <a href="game.html" class="footer-link">ไปเล่นเกม</a>
+        </nav>
+      </div>
+    </footer>
+
+    <script type="module" src="/src/ts/info.ts"></script>
+  </body>
+</html>
