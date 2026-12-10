@@ -1,4 +1,4 @@
-import type { LevelDefinition, LevelId } from './types.ts';
+  import type { LevelDefinition, LevelId } from './types.ts';
 
 export const LEVEL_IDS: readonly LevelId[] = [1, 2, 3, 4, 5, 6];
 
@@ -6,7 +6,7 @@ export const QUESTIONS_PER_LEVEL = 5;
 export const POINTS_PER_CORRECT = 10;
 export const COINS_PER_CORRECT = 2;
 export const HINT_COST = 5;
-export const SECONDS_PER_QUESTION = 15;
+export const SECONDS_PER_QUESTION = 25;
 export const FULL_SCORE = QUESTIONS_PER_LEVEL * POINTS_PER_CORRECT;
 export const PASS_SCORE = 30;
 export const TOTAL_KEYS = LEVEL_IDS.length;
