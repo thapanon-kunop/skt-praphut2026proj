@@ -6,13 +6,13 @@ interface Member {
 
 // TODO(owner): replace with the real names and photo files.
 const MEMBERS: readonly Member[] = [
-  { name: 'สมาชิกคนที่ 1', photo: 'members/member-1.jpg' },
-  { name: 'สมาชิกคนที่ 2', photo: 'members/member-2.jpg' },
-  { name: 'สมาชิกคนที่ 3', photo: 'members/member-3.jpg' },
-  { name: 'สมาชิกคนที่ 4', photo: 'members/member-4.jpg' },
-  { name: 'สมาชิกคนที่ 5', photo: 'members/member-5.jpg' },
-  { name: 'สมาชิกคนที่ 6', photo: 'members/member-6.jpg' },
-  { name: 'สมาชิกคนที่ 7', photo: 'members/member-7.jpg' }
+  { name: 'ด.ช.กรวิวัฒน์ เต็กเกล็ด (2)', photo: 'members/member-2.jpg' },
+  { name: 'ด.ช.กฤษกร ขาวโชติช่วง (3)', photo: 'members/member-3.jpg' },
+  { name: 'ด.ช.ฐปนนท์ คุโณปการวงศ์ (6)', photo: 'members/member-6.jpg' },
+  { name: 'ด.ช.ปุญญพัฒน์ ชัยรัตน์ (11)', photo: 'members/member-11.jpg' },
+  { name: 'ด.ช.ภูมิรพี ศรีมันตะ (14)', photo: 'members/member-14.jpg' },
+  { name: 'ด.ญ.ชลธาร แสนพันนา (21)', photo: 'members/member-21.jpg' },
+  { name: 'ด.ญ.พรพิชญา ช่วงบุญศรี (31) ', photo: 'members/member-31.jpg' }
 ];
 
 const SILHOUETTE_SVG =
