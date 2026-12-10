@@ -1,4 +1,4 @@
-  import type { LevelDefinition, LevelId } from './types.ts';
+import type { LevelDefinition, LevelId } from './types.ts';
 
 export const LEVEL_IDS: readonly LevelId[] = [1, 2, 3, 4, 5, 6];
 
